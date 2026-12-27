@@ -104,6 +104,14 @@ main() {
     clone_repo || abort
   fi
 
+  if [[ -d "$git_dir/rebase-merge" || -d "$git_dir/rebase-apply" ]]; then
+    echo "Rebase in progress. Fix the conflicts and continue the rebase with:"
+    echo "lazygit --git-dir \"$git_dir\" --work-tree \"$work_tree\""
+    abort
+  fi
+
+  stage
+  commit || abort
   stage
   commit || abort
   pull || abort
