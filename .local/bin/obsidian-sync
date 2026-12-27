@@ -86,7 +86,7 @@ commit() {
 
 pull() {
   step "Pulling..."
-  if ! git_cmd pull --rebase; then
+  if ! git_cmd pull --rebase --no-autostash; then
     error "Failed to pull."
     return 1
   fi
