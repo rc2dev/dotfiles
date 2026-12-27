@@ -89,7 +89,7 @@ push() {
 }
 
 abort() {
-  echo "Aborting..."
+  echo "Aborted."
   exit 1
 }
 
@@ -100,7 +100,7 @@ main() {
   fi
 
   stage
-  commit
+  commit || abort
   pull || abort
   push
 }
