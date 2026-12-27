@@ -74,8 +74,9 @@ commit() {
 pull() {
   log "Pulling..."
   if ! git_cmd pull --rebase; then
-    echo "Failed."
+    echo "Failed to pull."
     read
+    return 1
   fi
 }
 
@@ -92,7 +93,7 @@ main() {
 
   stage
   commit
-  pull
+  pull || { echo "Aborting..."; exit 1; }
   push
 }
 
