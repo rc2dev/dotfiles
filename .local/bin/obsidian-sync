@@ -43,9 +43,13 @@ clone_repo() {
   # Might make it faster
   termux-wake-lock
 
-  git clone --separate-git-dir="$git_dir" "$repo_url" "$work_tree"
-  echo "gitdir: $git_dir" > "$work_tree/.git"
+  if ! git clone --separate-git-dir="$git_dir" "$repo_url" "$work_tree"; then
+    echo "Failed to clone repo."
+    termux-wake-unlock
+    return 1
+  fi
 
+  echo "gitdir: $git_dir" > "$work_tree/.git"
   termux-wake-unlock
 }
 
@@ -75,7 +79,6 @@ pull() {
   log "Pulling..."
   if ! git_cmd pull --rebase; then
     echo "Failed to pull."
-    read
     return 1
   fi
 }
@@ -85,15 +88,20 @@ push() {
   git_cmd push
 }
 
+abort() {
+  echo "Aborting..."
+  exit 1
+}
+
 main() {
   if [[ ! -d "$git_dir" || ! -d "$work_tree" ]] then
     printf "Repo not found. Cloning...\n"
-    clone_repo
+    clone_repo || abort
   fi
 
   stage
   commit
-  pull || { echo "Aborting..."; exit 1; }
+  pull || abort
   push
 }
 
