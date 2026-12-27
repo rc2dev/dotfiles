@@ -94,6 +94,11 @@ abort() {
 }
 
 main() {
+  if [[ -z "$TERMUX_VERSION" ]]; then
+    echo "This script is intended to be run on Termux."
+    abort
+  fi
+
   if [[ ! -d "$git_dir" || ! -d "$work_tree" ]] then
     printf "Repo not found. Cloning...\n"
     clone_repo || abort
