@@ -1,0 +1,31 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# 
+# This is designed to be run by termux-job-scheduler on mobile devices' Termux.
+# It will update your obsidian local repo (pull only, no commit or push).
+# It does nothing if there are local changes.
+#
+# Copyright (C) 2026 Rafael Cavalcanti <https://rafaelc.org/dev>
+# Licensed under GPLv3
+
+readonly git_dir="$HOME/obsidian-main-git"
+readonly work_tree="$HOME/storage/shared/Documents/obsidian-main"
+
+# As it runs unattended, never prompt (BatchMode) 
+# and give up if the server doesn't answer in 10 seconds.
+export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10"
+
+exec > "$HOME/obsidian-pull.log" 2>&1
+date
+
+git_cmd() { 
+  git --git-dir "$git_dir" --work-tree "$work_tree" "$@";
+}
+
+changes="$(git_cmd status --porcelain)" || exit 1
+if [[ -n "$changes" ]]; then
+  echo "Local changes, skipping:"
+  echo "$changes"
+  exit 0
+fi
+
+git_cmd pull --ff-only
