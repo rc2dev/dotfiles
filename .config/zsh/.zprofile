@@ -16,10 +16,6 @@ if [ -z "$SSH_AUTH_SOCK" ]; then
   export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 fi
 
-# Used by mpv.conf
-# Mute errors as in distrobox this command may not be available.
-export HOSTNAME="$(hostname 2>/dev/null)"
-
 # XDG base directories
 # Setting this isn't necessary, except config and data for moving less files
 # from ~/ when using less version 590. No longer needed on version 600.
