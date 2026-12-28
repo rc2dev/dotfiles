@@ -107,6 +107,6 @@ export _ZO_FZF_OPTS="
 # Autostart X11 on tty1
 #######################################################
 
-if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR}" -eq 1 ]; then
+if [ -z "${DISPLAY}" ] && [ "${XDG_VTNR:-0}" -eq 1 ]; then
   exec startx &> /dev/null
 fi

@@ -65,7 +65,3 @@ fi
 
 # aliases
 source "$HOME/.config/zsh/aliases"
-
-# as .zprofile is not sourced...
-export EDITOR=nvim
-export PATH="$HOME/.local/bin:$PATH"
