@@ -45,6 +45,19 @@ if ! shopt -oq posix; then
   fi
 fi
 
+# Completion settings
+# Ignore case on completion (readline has no smart case)
+bind 'set completion-ignore-case on'
+# List the options on the first tab, instead of the second
+bind 'set show-all-if-ambiguous on'
+# Complete the common prefix first, before cycling through options
+bind 'set menu-complete-display-prefix on'
+# Color the options by file type, like ls
+bind 'set colored-stats on'
+# Cycle through options with tab (forward) and shift+tab (backward)
+bind 'TAB: menu-complete'
+bind '"\e[Z": menu-complete-backward'
+
 # zoxide
 if command -v zoxide > /dev/null; then
   eval "$(zoxide init bash)"
