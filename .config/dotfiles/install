@@ -2,7 +2,7 @@
 #
 # Install and setup dotfiles.
 #
-# Copyright (C) 2022 Rafael Cavalcanti <https://rafaelc.org/dev>
+# Copyright (C) 2022-2026 Rafael Cavalcanti <https://rafaelc.org/dev>
 # Licensed under GPLv3
 
 set -euo pipefail
@@ -10,6 +10,7 @@ set -euo pipefail
 declare -ar deps=(git rsync)
 readonly remote_repo="https://github.com/rc2dev/dotfiles.git"
 readonly local_repo="$HOME/.local/share/dotfiles/repo.git"
+readonly backup_dir="$HOME/.local/share/dotfiles/backup-$(date +%Y%m%d-%H%M%S)"
 
 printf '
      _       _    __ _ _           
@@ -69,7 +70,16 @@ clone_repo() {
 
   # Clone first to a temporary dir, or git will fail on a non-empty home.
   git clone --separate-git-dir="$local_repo" "$remote_repo" "$tmp_dest"
-  rsync --recursive --links --exclude '.git' "$tmp_dest/" "$HOME/"
+
+  # --checksum: compare by content, as the fresh clone has new mtimes
+  # and identical files would be backed up too.
+  rsync --recursive --links --checksum \
+    --backup --backup-dir="$backup_dir" \
+    --exclude '.git' "$tmp_dest/" "$HOME/"
+
+  if [[ -d "$backup_dir" ]]; then
+    log "Existing files were backed up to: $backup_dir"
+  fi
 }
 
 config_repo() {
