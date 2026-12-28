@@ -1,8 +1,16 @@
 #!/bin/sh
 # Author: Rafael Cavalcanti
-# Git hook to run a command after `git merge` / `git pull` if a specified file was changed.
+# Git hook to run a command if a specified file was changed.
+#
+# Triggered as:
+# - post-merge: `git merge`, `git pull` without rebase
+# - post-rewrite (symlink to this file): `git rebase`, `git pull` with
+#   rebase, `git commit --amend`
 
-# Fix weird terminal behaviour (only if attatched to terminal)
+# Nothing to check on `git commit --amend`, as it doesn't bring new commits.
+[ "$1" = "amend" ] && exit 0
+
+# Fix weird terminal behaviour (only if attached to terminal)
 if [ -t 1 ]; then
   exec </dev/tty >/dev/tty
 fi
