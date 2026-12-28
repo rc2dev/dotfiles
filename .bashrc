@@ -18,6 +18,9 @@ shopt -s histappend
 HISTSIZE=1000
 HISTFILESIZE=2000
 
+# Save each command to the history file right away, not only on exit
+PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+
 # History completion
 bind '"\e[A": history-search-backward'
 bind '"\e[B": history-search-forward'
