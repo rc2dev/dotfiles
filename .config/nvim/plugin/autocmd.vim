@@ -15,6 +15,6 @@ augroup rc2dev
   autocmd BufWritePost ~/.config/dunst/* silent !killall dunst
   autocmd BufWritePost sxhkdrc silent !killall -USR1 sxhkd
   autocmd BufWritePost *Xresources silent !xrdb $XRESOURCES && killall -USR1 st
-  autocmd BufWritePost xsettingsd.conf silent !killall -HUP xsettingsd
+  autocmd BufWritePost xsettingsd-dwm.conf silent !killall -HUP xsettingsd
 augroup END
 
