@@ -1,6 +1,5 @@
 ---
-date_created: %FDATE1%
+criado: %DATE%
 ---
 
 # %HERE%%FILE1%
-
