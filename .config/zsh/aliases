@@ -41,7 +41,8 @@ if command -v "$BAT_CMD" >/dev/null; then
   alias cat="$BAT_CMD"
 fi
 
-# Show history timestamped (only for zsh, as bash's history has no -i)
+# Show history timestamped
+# (bash doesn't have -i, see HISTTIMEFORMAT in .bashrc)
 if [[ -n "$ZSH_VERSION" ]]; then
   alias history="history -i"
 fi

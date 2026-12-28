@@ -45,6 +45,9 @@ shopt -s histappend
 HISTSIZE=10000
 HISTFILESIZE=10000
 
+# Record and show the timestamp of commands
+HISTTIMEFORMAT="%Y-%m-%d %H:%M  "
+
 # Save each command to the history file right away, not only on exit
 PROMPT_COMMAND="history -a${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
