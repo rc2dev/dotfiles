@@ -64,7 +64,7 @@ clone_repo() {
   log "Cloning repo..."
 
   local -r tmp_dest="$(mktemp -d)"
-  trap 'rm -rf "$tmp_dest"' EXIT
+  trap "rm -rf '$tmp_dest'" EXIT
 
   mkdir -p "$(dirname "$local_repo")"
 
