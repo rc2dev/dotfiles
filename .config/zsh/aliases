@@ -4,9 +4,6 @@
 #
 # Author: Rafael Cavalcanti <https://rafaelc.org/dev>
 
-# List files when cd'ing
-cd() { builtin cd "$@" && eval "ls"; }
-
 # Also check command after sudo for alias (see man bash)
 alias sudo="sudo "
 alias watch="watch "
@@ -31,6 +28,13 @@ alias less="less -R"
 # ls
 alias ls="ls --color=auto -aF --group-directories-first"
 alias ll="ls -lh"
+
+# List files when cd'ing
+cd() { builtin cd "$@" && eval "ls"; }
+
+# Easier navigation
+alias ..="cd .."
+alias ...="cd ../.."
 
 # Use bat if available
 if command -v "$BAT_CMD" >/dev/null; then
