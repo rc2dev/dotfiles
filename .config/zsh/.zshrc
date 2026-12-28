@@ -47,7 +47,7 @@ fi
 ############################################################
 
 HISTFILE="${ZSH_STATE_DIR}/history"
-HISTSIZE=5000
+HISTSIZE=10000
 SAVEHIST=10000
 
 # Record timestamp of command
