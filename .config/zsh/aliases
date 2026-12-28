@@ -37,8 +37,10 @@ if command -v "$BAT_CMD" >/dev/null; then
   alias cat="$BAT_CMD"
 fi
 
-# Show history timestamped
-alias history="history -i"
+# Show history timestamped (only for zsh, as bash's history has no -i)
+if [[ -n "$ZSH_VERSION" ]]; then
+  alias history="history -i"
+fi
 
 # Copy commands from history to clipboard
 # The awk command removes duplicates.
