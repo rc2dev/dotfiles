@@ -17,14 +17,9 @@ return {
     function GetFileNoExt()
       return expand('%:t:r')
     endfunction
-
-    function GetFileDir()
-      return expand('%:p:h:t')
-    endfunction
     ]]
 
     vim.g.templates_user_variables = {
-       {'DIR', 'GetFileDir'},
        {'FILE1', 'GetFileNoExt'}
      }
   end,
