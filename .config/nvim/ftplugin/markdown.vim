@@ -25,7 +25,7 @@ nnoremap <buffer><silent> <leader>mt :Toc<CR>
 nnoremap <buffer><silent> <leader>mp :w<CR>:silent !pandoc --defaults markdown.yml '%' -o '%:r.pdf'<CR>:silent !gio open '%:r.pdf'<CR>
 
 " Use friendlier line navigation
-nnoremap <expr> j v:count == 0 ? 'gj' : 'j'
-nnoremap <expr> k v:count == 0 ? 'gk' : 'k'
-vnoremap <expr> j v:count == 0 ? 'gj' : 'j'
-vnoremap <expr> k v:count == 0 ? 'gk' : 'k'
+nnoremap <buffer> <expr> j v:count == 0 ? 'gj' : 'j'
+nnoremap <buffer> <expr> k v:count == 0 ? 'gk' : 'k'
+vnoremap <buffer> <expr> j v:count == 0 ? 'gj' : 'j'
+vnoremap <buffer> <expr> k v:count == 0 ? 'gk' : 'k'

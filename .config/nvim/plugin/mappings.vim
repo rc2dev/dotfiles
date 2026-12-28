@@ -54,7 +54,7 @@ nnoremap <silent> <c-h> :TmuxNavigateLeft<cr>
 nnoremap <silent> <c-l> :TmuxNavigateRight<cr>
 inoremap <silent> <c-h> <Esc><c-h>
 inoremap <silent> <c-l> <Esc><c-l>
-tnoremap <silent> <c-k> <c-\><c-n>TmuxNavigateUp<cr>
+tnoremap <silent> <c-k> <c-\><c-n>:TmuxNavigateUp<cr>
 tnoremap <silent> <c-j> <c-\><c-n>:TmuxNavigateDown<cr>
 tnoremap <silent> <c-h> <c-\><c-n>:TmuxNavigateLeft<cr>
 tnoremap <silent> <c-l> <c-\><c-n>:TmuxNavigateRight<cr>
