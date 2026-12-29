@@ -13,19 +13,33 @@ return {
     end,
     event = "VeryLazy",
   },
-
   {
     "catppuccin/nvim",
     name = "catppuccin",
-    priority = 1000,
+    event = "VeryLazy",
     opts = {
       transparent_background = false,
       dim_inactive = {
         enabled = true,
       },
     },
+  },
+  {
+    "rebelot/kanagawa.nvim",
+    event = "VeryLazy",
+    opts = {
+      colors = {
+        -- Replace wave's yellowish text with a cooler white
+        palette = { fujiWhite = "#D5D8E0" },
+      },
+    },
+  },
+  {
+    "folke/tokyonight.nvim",
+    event = "VeryLazy",
     init = function ()
-      vim.cmd.colorscheme("catppuccin-macchiato")
+      vim.cmd.colorscheme("tokyonight")
     end,
   },
+  { "rose-pine/neovim", name = "rose-pine", event = "VeryLazy" },
 }
