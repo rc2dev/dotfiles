@@ -1,7 +1,7 @@
 " Author: Rafael Cavalcanti <https://rafaelc.org/dev>
 
-" Use 4 spaces
-setlocal tabstop=4 shiftwidth=4 expandtab
+" Use 2 spaces
+setlocal tabstop=2 shiftwidth=2 softtabstop=-1 expandtab
 
 " Enable folding
 setlocal foldenable
