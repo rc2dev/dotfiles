@@ -17,19 +17,19 @@ fi
 
 case "$3" in
     daytime)
-       theme-mode light
+       theme-mode-xsettingsd light
        notify light
        ;;
     night)
-       theme-mode dark
+       theme-mode-xsettingsd dark
        notify dark
        ;;
     transition)
        if [[ "$(date +%H)" -lt 12 ]]; then
-         theme-mode light
+         theme-mode-xsettingsd light
          notify light
        else
-         theme-mode dark
+         theme-mode-xsettingsd dark
          notify dark
        fi
        ;;
