@@ -68,14 +68,21 @@ clone_repo() {
 
   mkdir -p "$(dirname "$local_repo")"
 
+  # Only rename to the final name after copying the files. If interrupted, the
+  # next run starts over.
+  local -r tmp_repo="$local_repo.tmp"
+  rm -rf "$tmp_repo"
+
   # Clone first to a temporary dir, or git will fail on a non-empty home.
-  git clone --separate-git-dir="$local_repo" "$remote_repo" "$tmp_dest"
+  git clone --separate-git-dir="$tmp_repo" "$remote_repo" "$tmp_dest"
 
   # --checksum: compare by content, as the fresh clone has new mtimes
   # and identical files would be backed up too.
   rsync --recursive --links --checksum \
     --backup --backup-dir="$backup_dir" \
     --exclude '.git' "$tmp_dest/" "$HOME/"
+
+  mv "$tmp_repo" "$local_repo"
 
   if [[ -d "$backup_dir" ]]; then
     log "Existing files were backed up to: $backup_dir"
