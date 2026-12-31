@@ -15,6 +15,7 @@ return {
     { "<leader>cs", "<cmd>Telescope colorscheme<CR>", desc = "Colorschemes" },
     { "<leader>rr", "<cmd>Telescope registers<CR>", desc = "Registers" },
     { "<leader>hh", "<cmd>Telescope help_tags<CR>", desc = "Help tags" },
+    { "<leader>kk", "<cmd>Telescope keymaps<CR>", desc = "Keymaps" },
   },
   dependencies = {
     { 'nvim-lua/plenary.nvim' },
