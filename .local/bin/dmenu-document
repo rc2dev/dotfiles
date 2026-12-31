@@ -6,6 +6,7 @@
 
 set -euo pipefail
 readonly dmenu="${DMENU:-dmenu}"
+readonly fd="${FD_CMD:-fdfind}"
 readonly prompt="Open"
 declare -ar rofi_opts=(-theme-str "listview { columns: 1; }")
 
@@ -16,7 +17,7 @@ else
   launcher_opts=()
 fi
 
-fdfind \
+"$fd" \
   --follow \
   --exclude "backups" --exclude "Cursos/" \
   . ~/Documents ~/Downloads ~/Sync ~/Videos 2>/dev/null |
