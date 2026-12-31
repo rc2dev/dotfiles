@@ -5,6 +5,10 @@ return {
   "preservim/vim-markdown",
   ft = "markdown",
 
+  dependencies = {
+    "godlygeek/tabular", -- Needed by :TableFormat
+  },
+
   -- With ft, these are buffer-local
   keys = {
     { "]]", "<Plug>Markdown_MoveToNextHeader", ft = "markdown" },
@@ -13,6 +17,9 @@ return {
     { "[]", "<Plug>Markdown_MoveToPreviousSiblingHeader", ft = "markdown" },
     { "]u", "<Plug>Markdown_MoveToParentHeader", ft = "markdown" },
     { "]h", "<Plug>Markdown_MoveToCurHeader", ft = "markdown" },
+
+    -- Custom, not a plugin default
+    { "<leader>tf", "<cmd>TableFormat<CR>", ft = "markdown", desc = "Format markdown table" },
   },
 
   init = function ()
