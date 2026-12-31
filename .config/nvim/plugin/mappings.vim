@@ -75,9 +75,6 @@ nnoremap <Leader>o <C-w>o
 " nvim: Easier escape on terminal mode
 tnoremap <C-\><C-\> <C-\><C-n>
 
-" Toggle colorscheme
-nnoremap <expr> <leader>cd &bg == "dark" ? ":set bg=light<CR>" : ":set bg=dark<CR>"
-
 
 " Plugins
 " Most are mapped in their own config files.

@@ -4,6 +4,10 @@
 -- Use truecolors
 vim.opt.termguicolors = true
 
+vim.keymap.set("n", "<leader>cd", function ()
+  vim.o.background = vim.o.background == "dark" and "light" or "dark"
+end, { desc = "Toggle light/dark background" })
+
 return {
   {
     "morhetz/gruvbox",
