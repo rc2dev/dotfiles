@@ -81,10 +81,6 @@ nnoremap <expr> <leader>cd &bg == "dark" ? ":set bg=light<CR>" : ":set bg=dark<C
 
 " Plugins
 """""""""""""""""""""""""""""""""""""""""""""""""""""
-
-" coc.nvim 
-" All mapping is done on its config, to prevent errors when it's not loaded.
-
 " lazy.nvim
 nnoremap <leader>l :Lazy<CR>
 
