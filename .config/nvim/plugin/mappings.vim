@@ -80,33 +80,7 @@ nnoremap <expr> <leader>cd &bg == "dark" ? ":set bg=light<CR>" : ":set bg=dark<C
 
 
 " Plugins
+" Most are mapped in their own config files.
 """""""""""""""""""""""""""""""""""""""""""""""""""""
 " lazy.nvim
 nnoremap <leader>l :Lazy<CR>
-
-" lazygit
-nnoremap <Leader>gg :LazyGit<CR>
-
-" NERDCommenter
-map <leader>cc <plug>NERDCommenterToggle
-
-" Telescope
-nnoremap <leader>ff <cmd>Telescope find_files<CR>
-nnoremap <leader>fy <cmd>Telescope find_files prompt_title=Dotfiles cwd=$HOME find_command=dotfiles,ls-files<CR>
-nnoremap <leader>fg <cmd>Telescope live_grep<CR>
-nnoremap <leader>fh <cmd>Telescope oldfiles<CR>
-nnoremap <leader>st <cmd>Telescope filetypes<CR>
-nnoremap <leader>bb <cmd>Telescope buffers<CR>
-nnoremap <leader>cs <cmd>Telescope colorscheme<CR>
-nnoremap <leader>rr <cmd>Telescope registers<CR>
-nnoremap <leader>hh <cmd>Telescope help_tags<CR>
-
-" lf.vim
-nnoremap <leader>fr :Lf<CR>
-
-" vim-template
-nnoremap <leader>te :Template<CR>
-
-" zen-mode
-nnoremap <F10> :ZenMode<CR>
-inoremap <F10> <C-o>:ZenMode<CR>

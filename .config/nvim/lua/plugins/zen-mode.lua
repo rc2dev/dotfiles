@@ -4,6 +4,9 @@
 return {
   "folke/zen-mode.nvim",
   cmd = "ZenMode",
+  keys = {
+    { "<F10>", "<cmd>ZenMode<CR>", mode = { "n", "i" }, desc = "Toggle zen mode" },
+  },
 
   opts = {
     window = {

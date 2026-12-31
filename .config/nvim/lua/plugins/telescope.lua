@@ -5,6 +5,17 @@ return {
   'nvim-telescope/telescope.nvim',
   cmd = {'Telescope'},
   branch = '0.1.x',
+  keys = {
+    { "<leader>ff", "<cmd>Telescope find_files<CR>", desc = "Find files" },
+    { "<leader>fy", "<cmd>Telescope find_files prompt_title=Dotfiles cwd=$HOME find_command=dotfiles,ls-files<CR>", desc = "Find dotfiles" },
+    { "<leader>fg", "<cmd>Telescope live_grep<CR>", desc = "Live grep" },
+    { "<leader>fh", "<cmd>Telescope oldfiles<CR>", desc = "Recent files" },
+    { "<leader>st", "<cmd>Telescope filetypes<CR>", desc = "Set filetype" },
+    { "<leader>bb", "<cmd>Telescope buffers<CR>", desc = "Buffers" },
+    { "<leader>cs", "<cmd>Telescope colorscheme<CR>", desc = "Colorschemes" },
+    { "<leader>rr", "<cmd>Telescope registers<CR>", desc = "Registers" },
+    { "<leader>hh", "<cmd>Telescope help_tags<CR>", desc = "Help tags" },
+  },
   dependencies = {
     { 'nvim-lua/plenary.nvim' },
 

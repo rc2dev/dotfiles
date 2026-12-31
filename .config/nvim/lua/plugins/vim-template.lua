@@ -3,6 +3,14 @@
 
 return {
   'aperezdc/vim-template',
+   
+  -- Setting keys makes the plugin lazy-load, but it must be loaded on startup
+  -- to fill new files automatically.
+  lazy = false,
+
+  keys = {
+    { "<leader>te", "<cmd>Template<CR>", desc = "Insert template" },
+  },
 
   init = function ()
     vim.g.templates_directory = {'$HOME/.config/nvim/templates'}
