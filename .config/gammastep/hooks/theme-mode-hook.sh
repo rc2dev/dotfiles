@@ -7,7 +7,8 @@
 
 set -euo pipefail
 
-notify() {
+set_theme() {
+   theme-mode-xsettingsd "$1"
    notify-send --urgency=low --icon=gammastep "Gammastep" "Theme set to $1."
 }
 
@@ -17,20 +18,16 @@ fi
 
 case "$3" in
     daytime)
-       theme-mode-xsettingsd light
-       notify light
+       set_theme light
        ;;
     night)
-       theme-mode-xsettingsd dark
-       notify dark
+       set_theme dark
        ;;
     transition)
        if [[ "$(date +%H)" -lt 12 ]]; then
-         theme-mode-xsettingsd light
-         notify light
+          set_theme light
        else
-         theme-mode-xsettingsd dark
-         notify dark
+          set_theme dark
        fi
        ;;
 esac
