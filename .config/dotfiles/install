@@ -105,6 +105,9 @@ config_repo() {
 setup_sparse_checkout() {
   # Hide README and LICENSE
   log "Setting sparse checkout..."
+  # Files were copied by rsync, so git thinks they may have been modified and
+  # wouldn't remove them. Make it compare the contents.
+  dotfiles update-index -q --refresh || true
   dotfiles sparse-checkout set --no-cone '/*' '!README.md' '!LICENSE'
 }
 
