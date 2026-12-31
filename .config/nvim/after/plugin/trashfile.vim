@@ -9,7 +9,9 @@ function! TrashFile()
 
   let l:filename = expand('%:p')
   let l:use_trash = executable('trash')
-  let l:question = l:use_trash ? "Move file to trash?" : "Permanently delete file?"
+  let l:question = l:use_trash
+        \ ? "Move file to trash?"
+        \ : "Trash command not found. Permanently delete file?"
 
   if confirm(l:question, "&Yes\n&No", 2) != 1
     return
